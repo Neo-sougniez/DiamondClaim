@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Installer Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -24,10 +24,11 @@ jobs:
           gradle-version: '8.1.1'
 
       - name: Compiler le mod
+        working-directory: DiamondClaim
         run: gradle build
 
       - name: Exporter le fichier JAR
         uses: actions/upload-artifact@v4
         with:
           name: DiamondClaim
-          path: build/libs/*.jar
+          path: DiamondClaim/build/libs/*.jar
