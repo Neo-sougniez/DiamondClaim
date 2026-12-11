@@ -1,4 +1,4 @@
-name: Compiler DiamondClaim
+name: Compiler DiamondClaim 2.1
 
 on:
   push:
@@ -9,26 +9,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Recuperer les fichiers
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Installer Java 17
-        uses: actions/setup-java@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Installer Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.1.1'
 
       - name: Compiler le mod
-        working-directory: DiamondClaim
-        run: gradle build
+        run: |
+          PROJECT=$(find . -name settings.gradle -not -path '*/.gradle/*' -print -quit)
+          test -n "$PROJECT"
+          gradle -p "$(dirname "$PROJECT")" build
 
-      - name: Exporter le fichier JAR
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: DiamondClaim
-          path: DiamondClaim/build/libs/*.jar
+          name: DiamondClaim-2.1.0
+          path: '**/build/libs/*.jar'
+          if-no-files-found: error
